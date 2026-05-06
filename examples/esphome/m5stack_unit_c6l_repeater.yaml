@@ -1,0 +1,91 @@
+esphome:
+  name: meshcore-c6l-repeater
+  friendly_name: MeshCore C6L Repeater
+
+esp32:
+  board: esp32-c6-devkitm-1
+  framework:
+    type: arduino
+
+external_components:
+  - source:
+      type: local
+      path: ../..
+    components: [meshcore_repeater]
+
+logger:
+
+api:
+
+ota:
+  - platform: esphome
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password
+
+# Optional: if enabled, ESPHome will publish the entities below. The MeshCore
+# component does not create its own MQTT client or publish raw packets.
+# mqtt:
+#   broker: !secret mqtt_broker
+
+meshcore_repeater:
+  id: meshcore
+  mesh_name: "Unit C6L Repeater"
+  admin_password: !secret meshcore_admin_password
+
+  # Must match the rest of your MeshCore mesh and your regional regulations.
+  frequency: 915.0
+  bandwidth: 62.5
+  spreading_factor: 8
+  coding_rate: 5
+  tx_power: 22
+
+  advertise_on_boot: true
+  packet_logging: false
+  update_interval: 30s
+
+  ready:
+    name: "MeshCore Ready"
+  node_id:
+    name: "MeshCore Node ID"
+  node_name:
+    name: "MeshCore Node Name"
+  role:
+    name: "MeshCore Role"
+  battery_voltage:
+    name: "MeshCore Battery Voltage"
+  uptime:
+    name: "MeshCore Uptime"
+  queue_length:
+    name: "MeshCore TX Queue"
+  noise_floor:
+    name: "MeshCore Noise Floor"
+  last_rssi:
+    name: "MeshCore Last RSSI"
+  last_snr:
+    name: "MeshCore Last SNR"
+  packets_received:
+    name: "MeshCore Packets Received"
+  packets_sent:
+    name: "MeshCore Packets Sent"
+  packet_errors:
+    name: "MeshCore Packet Errors"
+  flood_packets_received:
+    name: "MeshCore Flood Packets Received"
+  flood_packets_sent:
+    name: "MeshCore Flood Packets Sent"
+  direct_packets_received:
+    name: "MeshCore Direct Packets Received"
+  direct_packets_sent:
+    name: "MeshCore Direct Packets Sent"
+  tx_air_time:
+    name: "MeshCore TX Air Time"
+  rx_air_time:
+    name: "MeshCore RX Air Time"
+  error_flags:
+    name: "MeshCore Error Flags"
+  forwarding:
+    name: "MeshCore Forwarding"
+  packet_logging_switch:
+    name: "MeshCore Packet Logging"
