@@ -187,6 +187,7 @@ public:
   NodePrefs* getNodePrefs() {
     return &_prefs;
   }
+  void getStats(RepeaterStats& stats);
 
   void savePrefs() override {
     _cli.savePrefs(_fs);
