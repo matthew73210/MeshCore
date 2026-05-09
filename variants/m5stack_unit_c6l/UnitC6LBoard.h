@@ -5,6 +5,8 @@
 
 class UnitC6LBoard : public ESP32Board {
 public:
+  bool initIOExpander();
+
   void begin() {
     ESP32Board::begin();
   }
